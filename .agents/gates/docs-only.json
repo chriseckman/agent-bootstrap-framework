@@ -1,0 +1,53 @@
+{
+  "workflow_id": "docs-only",
+  "phases": [
+    {
+      "id": "brief",
+      "label": "Brief",
+      "conditions": {
+        "always": true
+      },
+      "required_inputs": [],
+      "expected_outputs": [
+        "docs/workspaces/{workspace_id}/01-brief/PROJECT_BRIEF.md"
+      ],
+      "approval_required": true,
+      "allows_skip": false,
+      "workflow": "bootstrap-project.md"
+    },
+    {
+      "id": "planning",
+      "label": "Planning",
+      "conditions": {
+        "always": true
+      },
+      "required_inputs": [
+        "docs/workspaces/{workspace_id}/01-brief/PROJECT_BRIEF.md"
+      ],
+      "expected_outputs": [
+        "docs/workspaces/{workspace_id}/02-planning/PRD.md",
+        "docs/workspaces/{workspace_id}/02-planning/UX_SPEC.md",
+        "docs/workspaces/{workspace_id}/02-planning/UI_SURFACE_MAP.md",
+        "docs/workspaces/{workspace_id}/02-planning/TECH_SPEC.md",
+        "docs/workspaces/{workspace_id}/02-planning/TASK_GRAPH.md"
+      ],
+      "approval_required": true,
+      "allows_skip": false,
+      "workflow": "feature-delivery.md"
+    },
+    {
+      "id": "learnings",
+      "label": "Learnings",
+      "conditions": {
+        "always": true
+      },
+      "required_inputs": [],
+      "expected_outputs": [
+        "docs/workspaces/{workspace_id}/08-learnings/LESSONS_LEARNED.md"
+      ],
+      "approval_required": false,
+      "allows_skip": false,
+      "workflow": "review-and-hardening.md"
+    }
+  ]
+}

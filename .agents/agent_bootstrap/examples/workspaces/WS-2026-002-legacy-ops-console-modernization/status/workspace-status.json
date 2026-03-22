@@ -1,0 +1,26 @@
+{
+  "framework_version": "2.0.0",
+  "workspace_id": "WS-2026-002-legacy-ops-console-modernization",
+  "workspace_name": "Legacy Ops Console Modernization",
+  "mode": "brownfield",
+  "work_type": "frontend-only",
+  "current_phase": "current_state",
+  "phase_status": {
+    "current_state": "approved"
+  },
+  "documents": {
+    "docs/workspaces/WS-2026-002-legacy-ops-console-modernization/00-current-state/CURRENT_STATE.md": "approved",
+    "docs/workspaces/WS-2026-002-legacy-ops-console-modernization/00-current-state/CONSTRAINTS.md": "approved",
+    "docs/workspaces/WS-2026-002-legacy-ops-console-modernization/00-current-state/GAP_ANALYSIS.md": "approved",
+    "docs/workspaces/WS-2026-002-legacy-ops-console-modernization/00-current-state/SAFE_CHANGE_BOUNDARIES.md": "approved",
+    "docs/workspaces/WS-2026-002-legacy-ops-console-modernization/00-current-state/MIGRATION_PLAN.md": "approved"
+  },
+  "skips": [],
+  "blockers": [],
+  "history": [
+    {
+      "event": "workspace-created",
+      "by": "example"
+    }
+  ]
+}

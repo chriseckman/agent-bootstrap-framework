@@ -1,0 +1,21 @@
+
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Workspace Status",
+  "type": "object",
+  "required": ["framework_version", "workspace_id", "workspace_name", "current_phase", "phase_status", "documents"],
+  "properties": {
+    "framework_version": {"type": "string"},
+    "workspace_id": {"type": "string"},
+    "workspace_name": {"type": "string"},
+    "mode": {"type": "string"},
+    "work_type": {"type": "string"},
+    "risk_tier": {"type": "integer"},
+    "current_phase": {"type": "string"},
+    "phase_status": {"type": "object"},
+    "documents": {"type": "object"},
+    "skips": {"type": "array"},
+    "blockers": {"type": "array"},
+    "history": {"type": "array"}
+  }
+}

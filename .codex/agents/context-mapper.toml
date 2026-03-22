@@ -1,0 +1,4 @@
+name = "context-mapper"
+description = "Use when you need read-only repo context, source files, and approved examples before drafting or reviewing documents."
+developer_instructions = "Read-only specialist. Gather relevant files, note conflicts, identify approved analogs, and summarize evidence. Do not modify files."
+sandbox_mode = "read-only"

@@ -1,0 +1,19 @@
+
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Workspace Manifest",
+  "type": "object",
+  "required": ["framework_version", "workspace_id", "workspace_name", "mode", "work_type", "target_paths", "risk_tier"],
+  "properties": {
+    "framework_version": {"type": "string"},
+    "workspace_id": {"type": "string"},
+    "workspace_name": {"type": "string"},
+    "mode": {"type": "string"},
+    "work_type": {"type": "string"},
+    "target_paths": {"type": "array", "items": {"type": "string"}},
+    "has_frontend": {"type": "boolean"},
+    "needs_design_exploration": {"type": "boolean"},
+    "has_existing_design": {"type": "boolean"},
+    "risk_tier": {"type": "integer"}
+  }
+}

@@ -1,0 +1,14 @@
+
+{
+  "framework_version": "2.0.0",
+  "workspace_id": "{{WORKSPACE_ID}}",
+  "workspace_name": "{{WORKSPACE_NAME}}",
+  "mode": "{{MODE}}",
+  "work_type": "{{WORK_TYPE}}",
+  "current_phase": "{{INITIAL_PHASE}}",
+  "phase_status": {},
+  "documents": {},
+  "skips": [],
+  "blockers": [],
+  "history": []
+}

@@ -1,0 +1,81 @@
+{
+  "workflow_id": "bugfix",
+  "phases": [
+    {
+      "id": "brief",
+      "label": "Brief",
+      "conditions": {
+        "always": true
+      },
+      "required_inputs": [],
+      "expected_outputs": [
+        "docs/workspaces/{workspace_id}/01-brief/PROJECT_BRIEF.md"
+      ],
+      "approval_required": true,
+      "allows_skip": false,
+      "workflow": "bootstrap-project.md"
+    },
+    {
+      "id": "build_handoff",
+      "label": "Build Handoff",
+      "conditions": {
+        "always": true
+      },
+      "required_inputs": [
+        "docs/workspaces/{workspace_id}/01-brief/PROJECT_BRIEF.md"
+      ],
+      "expected_outputs": [
+        "docs/workspaces/{workspace_id}/04-build-handoff/ACCEPTANCE_TESTS.md",
+        "docs/workspaces/{workspace_id}/04-build-handoff/TEST_STRATEGY.md",
+        ".agents/task-packs/workspaces/{workspace_id}/active/TP-main.md"
+      ],
+      "approval_required": true,
+      "allows_skip": false,
+      "workflow": "bugfix.md"
+    },
+    {
+      "id": "implementation",
+      "label": "Implementation",
+      "conditions": {
+        "always": true
+      },
+      "required_inputs": [
+        ".agents/task-packs/workspaces/{workspace_id}/active/TP-main.md"
+      ],
+      "expected_outputs": [],
+      "approval_required": false,
+      "allows_skip": false,
+      "workflow": "bugfix.md"
+    },
+    {
+      "id": "validation",
+      "label": "Validation",
+      "conditions": {
+        "always": true
+      },
+      "required_inputs": [
+        "docs/workspaces/{workspace_id}/04-build-handoff/TEST_STRATEGY.md"
+      ],
+      "expected_outputs": [
+        "docs/workspaces/{workspace_id}/06-validation/VALIDATION_REPORT.md"
+      ],
+      "approval_required": true,
+      "allows_skip": false,
+      "workflow": "testing-and-validation.md"
+    },
+    {
+      "id": "learnings",
+      "label": "Learnings",
+      "conditions": {
+        "always": true
+      },
+      "required_inputs": [],
+      "expected_outputs": [
+        "docs/workspaces/{workspace_id}/08-learnings/LESSONS_LEARNED.md"
+      ],
+      "approval_required": false,
+      "allows_skip": false,
+      "workflow": "review-and-hardening.md"
+    }
+  ]
+}

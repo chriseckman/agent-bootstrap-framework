@@ -1,0 +1,7 @@
+# Example project-scoped Codex configuration
+
+[agents]
+max_threads = 3
+max_depth = 2
+
+# Add project-specific defaults here if your team wants them.

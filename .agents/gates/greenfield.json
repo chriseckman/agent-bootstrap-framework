@@ -1,0 +1,188 @@
+{
+  "workflow_id": "greenfield",
+  "phases": [
+    {
+      "id": "brief",
+      "label": "Brief",
+      "conditions": {
+        "always": true
+      },
+      "required_inputs": [],
+      "expected_outputs": [
+        "docs/workspaces/{workspace_id}/01-brief/PROJECT_BRIEF.md"
+      ],
+      "approval_required": true,
+      "allows_skip": false,
+      "workflow": "bootstrap-project.md"
+    },
+    {
+      "id": "planning",
+      "label": "Planning",
+      "conditions": {
+        "always": true
+      },
+      "required_inputs": [
+        "docs/workspaces/{workspace_id}/01-brief/PROJECT_BRIEF.md"
+      ],
+      "expected_outputs": [
+        "docs/workspaces/{workspace_id}/02-planning/PRD.md",
+        "docs/workspaces/{workspace_id}/02-planning/UX_SPEC.md",
+        "docs/workspaces/{workspace_id}/02-planning/UI_SURFACE_MAP.md",
+        "docs/workspaces/{workspace_id}/02-planning/TECH_SPEC.md",
+        "docs/workspaces/{workspace_id}/02-planning/TASK_GRAPH.md"
+      ],
+      "approval_required": true,
+      "allows_skip": false,
+      "workflow": "feature-delivery.md"
+    },
+    {
+      "id": "design_exploration",
+      "label": "Design Exploration",
+      "conditions": {
+        "has_frontend": true,
+        "needs_design_exploration": true,
+        "not_work_types": [
+          "docs-only",
+          "bugfix",
+          "emergency-patch"
+        ]
+      },
+      "required_inputs": [
+        "docs/workspaces/{workspace_id}/02-planning/PRD.md",
+        "docs/workspaces/{workspace_id}/02-planning/UX_SPEC.md",
+        "docs/workspaces/{workspace_id}/02-planning/UI_SURFACE_MAP.md"
+      ],
+      "expected_outputs": [
+        "docs/workspaces/{workspace_id}/03-design/stitch/prompts/PROMPT-v1.md",
+        "docs/workspaces/{workspace_id}/03-design/stitch/selected-directions/SELECTED_DIRECTION.md"
+      ],
+      "approval_required": true,
+      "allows_skip": true,
+      "skip_requires": [
+        "reason",
+        "approver",
+        "alternate_source"
+      ],
+      "workflow": "design-exploration.md"
+    },
+    {
+      "id": "design_handoff",
+      "label": "Design Handoff",
+      "conditions": {
+        "has_frontend": true,
+        "not_work_types": [
+          "docs-only"
+        ]
+      },
+      "required_inputs": [
+        "docs/workspaces/{workspace_id}/02-planning/UX_SPEC.md",
+        "docs/workspaces/{workspace_id}/02-planning/UI_SURFACE_MAP.md"
+      ],
+      "expected_outputs": [
+        "docs/workspaces/{workspace_id}/04-build-handoff/DESIGN_HANDOFF.md",
+        "docs/workspaces/{workspace_id}/04-build-handoff/UI_SPEC.md"
+      ],
+      "approval_required": true,
+      "allows_skip": false,
+      "workflow": "design-to-code.md"
+    },
+    {
+      "id": "build_handoff",
+      "label": "Build Handoff",
+      "conditions": {
+        "not_work_types": [
+          "docs-only",
+          "design-only"
+        ]
+      },
+      "required_inputs": [
+        "docs/workspaces/{workspace_id}/02-planning/TECH_SPEC.md"
+      ],
+      "expected_outputs": [
+        "docs/workspaces/{workspace_id}/04-build-handoff/ACCEPTANCE_TESTS.md",
+        "docs/workspaces/{workspace_id}/04-build-handoff/TEST_STRATEGY.md",
+        ".agents/task-packs/workspaces/{workspace_id}/active/TP-main.md"
+      ],
+      "approval_required": true,
+      "allows_skip": false,
+      "workflow": "feature-delivery.md"
+    },
+    {
+      "id": "implementation",
+      "label": "Implementation",
+      "conditions": {
+        "not_work_types": [
+          "docs-only",
+          "design-only"
+        ]
+      },
+      "required_inputs": [
+        "docs/workspaces/{workspace_id}/04-build-handoff/ACCEPTANCE_TESTS.md",
+        "docs/workspaces/{workspace_id}/04-build-handoff/TEST_STRATEGY.md",
+        ".agents/task-packs/workspaces/{workspace_id}/active/TP-main.md"
+      ],
+      "expected_outputs": [],
+      "approval_required": false,
+      "allows_skip": false,
+      "workflow": "frontend-implementation.md"
+    },
+    {
+      "id": "validation",
+      "label": "Validation",
+      "conditions": {
+        "not_work_types": [
+          "docs-only",
+          "design-only"
+        ]
+      },
+      "required_inputs": [
+        "docs/workspaces/{workspace_id}/04-build-handoff/TEST_STRATEGY.md"
+      ],
+      "expected_outputs": [
+        "docs/workspaces/{workspace_id}/06-validation/VALIDATION_REPORT.md"
+      ],
+      "approval_required": true,
+      "allows_skip": false,
+      "workflow": "testing-and-validation.md"
+    },
+    {
+      "id": "rollout",
+      "label": "Rollout",
+      "conditions": {
+        "minimum_risk_tier": 2,
+        "not_work_types": [
+          "docs-only",
+          "design-only"
+        ]
+      },
+      "required_inputs": [
+        "docs/workspaces/{workspace_id}/06-validation/VALIDATION_REPORT.md"
+      ],
+      "expected_outputs": [
+        "docs/workspaces/{workspace_id}/07-rollout/ROLLOUT_PLAN.md"
+      ],
+      "approval_required": true,
+      "allows_skip": true,
+      "skip_requires": [
+        "reason",
+        "approver",
+        "alternate_source"
+      ],
+      "workflow": "feature-delivery.md"
+    },
+    {
+      "id": "learnings",
+      "label": "Learnings",
+      "conditions": {
+        "always": true
+      },
+      "required_inputs": [],
+      "expected_outputs": [
+        "docs/workspaces/{workspace_id}/08-learnings/LESSONS_LEARNED.md"
+      ],
+      "approval_required": false,
+      "allows_skip": false,
+      "workflow": "review-and-hardening.md"
+    }
+  ]
+}

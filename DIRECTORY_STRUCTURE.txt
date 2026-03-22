@@ -1,0 +1,359 @@
+/
+├─ .agents/
+│  ├─ agent_bootstrap/
+│  │  ├─ examples/
+│  │  │  ├─ approved-exemplars/
+│  │  │  │  └─ README.md
+│  │  │  ├─ workspaces/
+│  │  │  │  ├─ WS-2026-001-mission-control/
+│  │  │  │  │  ├─ 01-brief/
+│  │  │  │  │  │  ├─ AGENTS.md
+│  │  │  │  │  │  └─ PROJECT_BRIEF.md
+│  │  │  │  │  ├─ 02-planning/
+│  │  │  │  │  │  ├─ AGENTS.md
+│  │  │  │  │  │  ├─ PRD.md
+│  │  │  │  │  │  ├─ TASK_GRAPH.md
+│  │  │  │  │  │  ├─ TECH_SPEC.md
+│  │  │  │  │  │  ├─ UI_SURFACE_MAP.md
+│  │  │  │  │  │  └─ UX_SPEC.md
+│  │  │  │  │  ├─ 03-design/
+│  │  │  │  │  │  ├─ stitch/
+│  │  │  │  │  │  │  ├─ prompts/
+│  │  │  │  │  │  │  │  └─ PROMPT-v1.md
+│  │  │  │  │  │  │  └─ selected-directions/
+│  │  │  │  │  │  │     └─ SELECTED_DIRECTION.md
+│  │  │  │  │  │  └─ AGENTS.md
+│  │  │  │  │  ├─ 04-build-handoff/
+│  │  │  │  │  │  ├─ ACCEPTANCE_TESTS.md
+│  │  │  │  │  │  ├─ AGENTS.md
+│  │  │  │  │  │  ├─ DESIGN_HANDOFF.md
+│  │  │  │  │  │  ├─ TEST_STRATEGY.md
+│  │  │  │  │  │  └─ UI_SPEC.md
+│  │  │  │  │  ├─ 06-validation/
+│  │  │  │  │  │  ├─ AGENTS.md
+│  │  │  │  │  │  └─ VALIDATION_REPORT.md
+│  │  │  │  │  ├─ 07-rollout/
+│  │  │  │  │  │  └─ ROLLOUT_PLAN.md
+│  │  │  │  │  ├─ 08-learnings/
+│  │  │  │  │  │  └─ LESSONS_LEARNED.md
+│  │  │  │  │  ├─ archive/
+│  │  │  │  │  ├─ decisions/
+│  │  │  │  │  ├─ status/
+│  │  │  │  │  │  └─ workspace-status.json
+│  │  │  │  │  ├─ task-packs/
+│  │  │  │  │  │  ├─ active/
+│  │  │  │  │  │  │  └─ TP-main.md
+│  │  │  │  │  │  ├─ backlog/
+│  │  │  │  │  │  ├─ blocked/
+│  │  │  │  │  │  └─ completed/
+│  │  │  │  │  ├─ AGENTS.md
+│  │  │  │  │  └─ workspace.json
+│  │  │  │  └─ WS-2026-002-legacy-ops-console-modernization/
+│  │  │  │     ├─ 00-current-state/
+│  │  │  │     │  ├─ AGENTS.md
+│  │  │  │     │  ├─ CONSTRAINTS.md
+│  │  │  │     │  ├─ CURRENT_STATE.md
+│  │  │  │     │  ├─ GAP_ANALYSIS.md
+│  │  │  │     │  ├─ MIGRATION_PLAN.md
+│  │  │  │     │  └─ SAFE_CHANGE_BOUNDARIES.md
+│  │  │  │     ├─ archive/
+│  │  │  │     ├─ decisions/
+│  │  │  │     ├─ status/
+│  │  │  │     │  └─ workspace-status.json
+│  │  │  │     ├─ task-packs/
+│  │  │  │     │  └─ active/
+│  │  │  │     ├─ AGENTS.md
+│  │  │  │     └─ workspace.json
+│  │  │  └─ README.md
+│  │  ├─ guides/
+│  │  │  ├─ BOOTSTRAP_PROMPTING_GUIDE.md
+│  │  │  ├─ CODEX_SHORT_PROMPTS.md
+│  │  │  ├─ CODEX_STRUCTURED_OUTPUT.md
+│  │  │  ├─ DESIGN_PROMPTING_GUIDE.md
+│  │  │  ├─ DOC_GENERATION_WORKFLOW.md
+│  │  │  ├─ ORCHESTRATOR_USAGE.md
+│  │  │  ├─ PHASE_GATES.md
+│  │  │  ├─ PROMPT_VERSIONING.md
+│  │  │  ├─ REVIEW_PROTOCOL.md
+│  │  │  ├─ START_HERE.md
+│  │  │  └─ TEMPLATE_METADATA_CONTRACT.md
+│  │  ├─ python/
+│  │  │  └─ agent_bootstrap/
+│  │  │     ├─ schemas/
+│  │  │     │  ├─ phase-report.schema.json
+│  │  │     │  ├─ workspace-manifest.schema.json
+│  │  │     │  └─ workspace-status.schema.json
+│  │  │     ├─ __init__.py
+│  │  │     ├─ check_doc_chain.py
+│  │  │     ├─ codex_runner.py
+│  │  │     ├─ gate_check.py
+│  │  │     ├─ gate_utils.py
+│  │  │     ├─ new_feature.py
+│  │  │     ├─ new_workspace.py
+│  │  │     ├─ phase_status.py
+│  │  │     ├─ state_utils.py
+│  │  │     └─ workspace_scaffold.py
+│  │  ├─ references/
+│  │  │  └─ context/
+│  │  │     ├─ api-surface.md
+│  │  │     ├─ component-map.md
+│  │  │     ├─ file-ownership.md
+│  │  │     ├─ glossary.md
+│  │  │     └─ repo-map.md
+│  │  ├─ scripts/
+│  │  │  ├─ example_generators.py
+│  │  │  ├─ migrate_old_layout.py
+│  │  │  ├─ README.md
+│  │  │  └─ scaffold_seed_workspace.py
+│  │  ├─ seed/
+│  │  │  └─ workspace/
+│  │  │     ├─ 00-current-state/
+│  │  │     │  ├─ AGENTS.md
+│  │  │     │  └─ README.md
+│  │  │     ├─ 01-brief/
+│  │  │     │  ├─ AGENTS.md
+│  │  │     │  └─ README.md
+│  │  │     ├─ 02-planning/
+│  │  │     │  ├─ AGENTS.md
+│  │  │     │  └─ README.md
+│  │  │     ├─ 03-design/
+│  │  │     │  ├─ AGENTS.md
+│  │  │     │  └─ README.md
+│  │  │     ├─ 04-build-handoff/
+│  │  │     │  ├─ AGENTS.md
+│  │  │     │  └─ README.md
+│  │  │     ├─ 05-implementation/
+│  │  │     │  ├─ AGENTS.md
+│  │  │     │  └─ README.md
+│  │  │     ├─ 06-validation/
+│  │  │     │  ├─ AGENTS.md
+│  │  │     │  └─ README.md
+│  │  │     ├─ 07-rollout/
+│  │  │     │  ├─ AGENTS.md
+│  │  │     │  └─ README.md
+│  │  │     ├─ 08-learnings/
+│  │  │     │  ├─ AGENTS.md
+│  │  │     │  └─ README.md
+│  │  │     ├─ archive/
+│  │  │     │  └─ README.md
+│  │  │     ├─ decisions/
+│  │  │     │  └─ README.md
+│  │  │     ├─ status/
+│  │  │     │  └─ README.md
+│  │  │     ├─ AGENTS.md
+│  │  │     └─ README.md
+│  │  ├─ templates/
+│  │  │  ├─ ACCEPTANCE_TESTS.template.md
+│  │  │  ├─ AGENTS.md
+│  │  │  ├─ CONSTRAINTS.template.md
+│  │  │  ├─ CURRENT_STATE.template.md
+│  │  │  ├─ DECISION_RECORD.template.md
+│  │  │  ├─ DESIGN_HANDOFF.template.md
+│  │  │  ├─ GAP_ANALYSIS.template.md
+│  │  │  ├─ LESSON.template.md
+│  │  │  ├─ MIGRATION_PLAN.template.md
+│  │  │  ├─ PRD.template.md
+│  │  │  ├─ PROJECT_BRIEF.template.md
+│  │  │  ├─ ROLLOUT_PLAN.template.md
+│  │  │  ├─ SAFE_CHANGE_BOUNDARIES.template.md
+│  │  │  ├─ SELECTED_DIRECTION.template.md
+│  │  │  ├─ STITCH_PROMPT.template.md
+│  │  │  ├─ TASK_GRAPH.template.md
+│  │  │  ├─ TASK_PACK.template.md
+│  │  │  ├─ TECH_SPEC.template.md
+│  │  │  ├─ TEMPLATE_EVOLUTION_POLICY.md
+│  │  │  ├─ TEST_STRATEGY.template.md
+│  │  │  ├─ UI_SPEC.template.md
+│  │  │  ├─ UI_SURFACE_MAP.template.md
+│  │  │  ├─ UX_SPEC.template.md
+│  │  │  ├─ VALIDATION_REPORT.template.md
+│  │  │  ├─ WORKSPACE_AGENTS.template.md
+│  │  │  ├─ WORKSPACE_MANIFEST.template.json
+│  │  │  └─ WORKSPACE_STATUS.template.json
+│  │  ├─ tests/
+│  │  │  ├─ README.md
+│  │  │  ├─ test_gate_utils.py
+│  │  │  ├─ test_state_utils.py
+│  │  │  └─ test_workspace_scaffold.py
+│  │  └─ README.md
+│  ├─ gates/
+│  │  ├─ brownfield.json
+│  │  ├─ bugfix.json
+│  │  ├─ design-only.json
+│  │  ├─ docs-only.json
+│  │  ├─ emergency-patch.json
+│  │  ├─ greenfield.json
+│  │  └─ README.md
+│  ├─ reviews/
+│  │  ├─ postmortems/
+│  │  │  └─ README.md
+│  │  ├─ accessibility-review-checklist.md
+│  │  ├─ design-review-checklist.md
+│  │  ├─ diff-review-checklist.md
+│  │  ├─ qa-checklist.md
+│  │  ├─ test-review-checklist.md
+│  │  └─ visual-review-checklist.md
+│  ├─ routing/
+│  │  ├─ agent-map.md
+│  │  ├─ escalation-rules.md
+│  │  ├─ handoff-rules.md
+│  │  ├─ multi-agent-coordination.md
+│  │  └─ stop-and-escalate.md
+│  ├─ skills/
+│  │  ├─ bootstrap-project/
+│  │  │  └─ SKILL.md
+│  │  ├─ brownfield-intake/
+│  │  │  └─ SKILL.md
+│  │  ├─ design-to-code/
+│  │  │  └─ SKILL.md
+│  │  ├─ doc-sync/
+│  │  │  └─ SKILL.md
+│  │  ├─ docs-only/
+│  │  │  └─ SKILL.md
+│  │  ├─ e2e-generator/
+│  │  │  └─ SKILL.md
+│  │  ├─ feature-intake/
+│  │  │  └─ SKILL.md
+│  │  ├─ frontend-implementation/
+│  │  │  └─ SKILL.md
+│  │  ├─ qa-pass/
+│  │  │  └─ SKILL.md
+│  │  ├─ template-completer/
+│  │  │  └─ SKILL.md
+│  │  └─ test-planner/
+│  │     └─ SKILL.md
+│  ├─ standards/
+│  │  ├─ accessibility-standards.md
+│  │  ├─ coding-standards.md
+│  │  ├─ design-system-rules.md
+│  │  ├─ documentation-standards.md
+│  │  ├─ frontend-standards.md
+│  │  ├─ non-functional-standards.md
+│  │  ├─ security-boundaries.md
+│  │  └─ testing-standards.md
+│  ├─ task-packs/
+│  │  ├─ workspaces/
+│  │  │  └─ README.md
+│  │  └─ README.md
+│  ├─ workflows/
+│  │  ├─ bootstrap-project.md
+│  │  ├─ brownfield-assessment.md
+│  │  ├─ bugfix.md
+│  │  ├─ design-exploration.md
+│  │  ├─ design-only.md
+│  │  ├─ design-to-code.md
+│  │  ├─ docs-only.md
+│  │  ├─ emergency-patch.md
+│  │  ├─ feature-delivery.md
+│  │  ├─ frontend-implementation.md
+│  │  ├─ incremental-migration.md
+│  │  ├─ legacy-ui-modernization.md
+│  │  ├─ recover-process-state.md
+│  │  ├─ review-and-hardening.md
+│  │  └─ testing-and-validation.md
+│  └─ README.md
+├─ .codex/
+│  ├─ agents/
+│  │  ├─ context-mapper.toml
+│  │  ├─ doc-reviewer.toml
+│  │  ├─ migration-planner.toml
+│  │  └─ template-drafter.toml
+│  ├─ config.toml.example
+│  └─ README.md
+├─ docs/
+│  ├─ archive/
+│  │  └─ README.md
+│  ├─ generated/
+│  │  ├─ workspaces/
+│  │  │  └─ README.md
+│  │  └─ README.md
+│  ├─ shared/
+│  │  ├─ architecture/
+│  │  │  ├─ architecture.md
+│  │  │  ├─ data-contracts.md
+│  │  │  ├─ integration-specs.md
+│  │  │  ├─ NON_FUNCTIONAL_REQUIREMENTS.md
+│  │  │  ├─ observability.md
+│  │  │  └─ README.md
+│  │  ├─ decisions/
+│  │  │  ├─ adr/
+│  │  │  │  ├─ ADR-001-repo-document-contract.md
+│  │  │  │  ├─ ADR-002-design-sources-of-truth.md
+│  │  │  │  ├─ ADR-003-task-pack-gating.md
+│  │  │  │  ├─ ADR-004-human-approval-gate.md
+│  │  │  │  └─ README.md
+│  │  │  ├─ DECISION_TYPES.md
+│  │  │  ├─ lessons-learned.md
+│  │  │  └─ README.md
+│  │  ├─ dependencies/
+│  │  │  ├─ DEPENDENCY_MAP.md
+│  │  │  └─ README.md
+│  │  ├─ design-system/
+│  │  │  ├─ design-system.md
+│  │  │  ├─ DESIGN_SYSTEM_GOVERNANCE.md
+│  │  │  ├─ figma-links.md
+│  │  │  ├─ README.md
+│  │  │  └─ tokens.md
+│  │  ├─ governance/
+│  │  │  ├─ APPROVAL_MATRIX.md
+│  │  │  ├─ ARCHIVE_AND_SUPERSESSION.md
+│  │  │  ├─ AUTOMATION_PERMISSION_BOUNDARIES.md
+│  │  │  ├─ DEFINITION_OF_READY_AND_DONE.md
+│  │  │  ├─ DOCUMENT_LIFECYCLE.md
+│  │  │  ├─ FRAMEWORK_HARDENING_CHECKLIST.md
+│  │  │  ├─ NAMING_AND_IDS.md
+│  │  │  ├─ OWNERSHIP_MODEL.md
+│  │  │  ├─ PARTIAL_PATHS.md
+│  │  │  ├─ QUALITY_GATES.md
+│  │  │  ├─ README.md
+│  │  │  ├─ RECOVERY_POLICY.md
+│  │  │  ├─ RISK_TIERS.md
+│  │  │  ├─ SKIP_POLICY.md
+│  │  │  └─ SOURCE_OF_TRUTH_CONFLICT_POLICY.md
+│  │  ├─ known-issues/
+│  │  │  └─ README.md
+│  │  ├─ metrics/
+│  │  │  ├─ PROCESS_METRICS.md
+│  │  │  └─ README.md
+│  │  ├─ operations/
+│  │  │  ├─ BROWNFIELD_OVERLAY_INSTALL.md
+│  │  │  ├─ README.md
+│  │  │  ├─ REPO_LAYOUTS.md
+│  │  │  ├─ roadmap.md
+│  │  │  └─ WORKSPACE_MODEL.md
+│  │  ├─ patterns/
+│  │  │  ├─ frontend-shell-pattern.md
+│  │  │  └─ README.md
+│  │  ├─ testing/
+│  │  │  ├─ ACCESSIBILITY_GATE.md
+│  │  │  ├─ CRITICAL_PATHS.md
+│  │  │  ├─ DATA_FIXTURE_STRATEGY.md
+│  │  │  ├─ E2E_MATRIX.md
+│  │  │  ├─ README.md
+│  │  │  ├─ TESTING_POLICY.md
+│  │  │  └─ VISUAL_REGRESSION_POLICY.md
+│  │  └─ README.md
+│  ├─ workspaces/
+│  │  ├─ INDEX.md
+│  │  ├─ README.md
+│  │  └─ WORKSPACE_NAMING.md
+│  └─ README.md
+├─ scripts/
+│  ├─ __init__.py
+│  ├─ orchestrator.py
+│  └─ README.md
+├─ src/
+│  └─ README.md
+├─ .gitignore
+├─ AGENTS.md
+├─ CHANGELOG.md
+├─ CONTRIBUTING.md
+├─ DIRECTORY_STRUCTURE.txt
+├─ FRAMEWORK_VERSION.md
+├─ Makefile
+├─ MANIFEST.txt
+├─ QUICKSTART_BROWNFIELD.md
+├─ QUICKSTART_GREENFIELD.md
+├─ QUICKSTART_ORCHESTRATOR.md
+├─ README.md
+└─ START_HERE.md

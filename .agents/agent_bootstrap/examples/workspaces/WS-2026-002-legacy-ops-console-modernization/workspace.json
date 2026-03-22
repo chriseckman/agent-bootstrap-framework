@@ -1,0 +1,20 @@
+{
+  "framework_version": "2.0.0",
+  "workspace_id": "WS-2026-002-legacy-ops-console-modernization",
+  "workspace_name": "Legacy Ops Console Modernization",
+  "mode": "brownfield",
+  "work_type": "frontend-only",
+  "target_paths": [
+    "apps/admin/"
+  ],
+  "has_frontend": true,
+  "needs_design_exploration": true,
+  "has_existing_design": false,
+  "risk_tier": 3,
+  "owners": {
+    "workspace_owner": "Example Owner",
+    "product_reviewer": "Example Product",
+    "engineering_reviewer": "Example Engineering",
+    "design_reviewer": "Example Design"
+  }
+}

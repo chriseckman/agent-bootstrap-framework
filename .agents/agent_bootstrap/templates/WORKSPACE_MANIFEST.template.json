@@ -1,0 +1,19 @@
+
+{
+  "framework_version": "2.0.0",
+  "workspace_id": "{{WORKSPACE_ID}}",
+  "workspace_name": "{{WORKSPACE_NAME}}",
+  "mode": "{{MODE}}",
+  "work_type": "{{WORK_TYPE}}",
+  "target_paths": ["src/"],
+  "has_frontend": {{HAS_FRONTEND}},
+  "needs_design_exploration": {{NEEDS_DESIGN_EXPLORATION}},
+  "has_existing_design": {{HAS_EXISTING_DESIGN}},
+  "risk_tier": {{RISK_TIER}},
+  "owners": {
+    "workspace_owner": "TBD",
+    "product_reviewer": "TBD",
+    "engineering_reviewer": "TBD",
+    "design_reviewer": "TBD"
+  }
+}

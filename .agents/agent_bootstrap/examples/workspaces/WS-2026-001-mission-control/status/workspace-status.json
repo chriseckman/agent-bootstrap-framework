@@ -1,0 +1,41 @@
+{
+  "framework_version": "2.0.0",
+  "workspace_id": "WS-2026-001-mission-control",
+  "workspace_name": "Mission Control Admin UI",
+  "mode": "greenfield",
+  "work_type": "frontend-only",
+  "current_phase": "validation",
+  "phase_status": {
+    "brief": "approved",
+    "planning": "approved",
+    "design_exploration": "approved",
+    "design_handoff": "approved",
+    "build_handoff": "approved",
+    "implementation": "drafted",
+    "validation": "approved",
+    "rollout": "approved",
+    "learnings": "approved"
+  },
+  "documents": {
+    "docs/workspaces/WS-2026-001-mission-control/01-brief/PROJECT_BRIEF.md": "approved",
+    "docs/workspaces/WS-2026-001-mission-control/02-planning/PRD.md": "approved",
+    "docs/workspaces/WS-2026-001-mission-control/02-planning/UX_SPEC.md": "approved",
+    "docs/workspaces/WS-2026-001-mission-control/02-planning/UI_SURFACE_MAP.md": "approved",
+    "docs/workspaces/WS-2026-001-mission-control/04-build-handoff/DESIGN_HANDOFF.md": "approved",
+    "docs/workspaces/WS-2026-001-mission-control/04-build-handoff/UI_SPEC.md": "approved",
+    "docs/workspaces/WS-2026-001-mission-control/04-build-handoff/ACCEPTANCE_TESTS.md": "approved",
+    "docs/workspaces/WS-2026-001-mission-control/04-build-handoff/TEST_STRATEGY.md": "approved"
+  },
+  "skips": [],
+  "blockers": [],
+  "history": [
+    {
+      "event": "workspace-created",
+      "by": "example"
+    },
+    {
+      "event": "phase-validation-approved",
+      "by": "example"
+    }
+  ]
+}
